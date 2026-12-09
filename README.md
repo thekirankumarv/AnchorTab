@@ -1,5 +1,7 @@
 # AnchorTab
 
+[![Test](https://github.com/thekirankumarv/AnchorTab/actions/workflows/test.yml/badge.svg)](https://github.com/thekirankumarv/AnchorTab/actions/workflows/test.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A calm new tab for Chrome, built around one thing you want to get done today.
 
 A big clock sits inside a landscape that follows the real time of day: mountain ridges, desert dunes or an open coast, from dawn light to stars at night. The scenery shifts gently as you move the mouse.
@@ -27,10 +29,12 @@ A big clock sits inside a landscape that follows the real time of day: mountain 
 - No account and no tracking. Everything is stored in your browser. Network requests go only to Open-Meteo (the city you search and its weather), YouTube (video thumbnails) and Linear (if you connect it).
 - No framework and no build step. The fonts are bundled, so it works offline.
 
+Full details are in the [privacy policy](PRIVACY.md).
+
 ## Install
 
-1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and choose this folder.
+1. Download `anchortab-<version>.zip` from the [latest release](https://github.com/thekirankumarv/AnchorTab/releases/latest) and unzip it.
+2. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the unzipped folder.
 3. Open a new tab, and choose **Keep it** if Chrome asks.
 
 Works in Chrome, Edge, Brave and Arc.
@@ -44,6 +48,7 @@ Copy `preset.example.json` to `preset.json` to set up widgets and settings in on
 ```sh
 npm test          # run tests
 npm run preview   # preview at http://localhost:3260/newtab.html?t=1110
+npm run package   # build dist/anchortab-<version>.zip for a release
 ```
 
 ```
@@ -57,10 +62,13 @@ src/glass.js         liquid glass refraction
 src/files.js         stored video and photo wallpapers
 src/content/         YouTube progress tracker
 src/style.css        styles
+scripts/package.sh   release zip
 assets/              fonts and icons
 test/                tests
 ```
 
 `?t=` sets the minute of the day for previewing the sky (for example, 1110 is 18:30).
 
-Instrument Serif is used under the SIL Open Font License.
+## License
+
+MIT. Instrument Serif is used under the SIL Open Font License.

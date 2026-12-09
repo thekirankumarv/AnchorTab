@@ -6,6 +6,8 @@
   "description": "A calm new tab for Chrome, built around one thing you want to get done today.",
   "scripts": {
     "test": "node --test",
-    "preview": "python3 -m http.server 3260"
-  }
+    "preview": "python3 -m http.server 3260",
+    "package": "sh scripts/package.sh"
+  },
+  "license": "MIT"
 }
