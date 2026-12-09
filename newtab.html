@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Tab</title>
+  <link rel="icon" href="assets/icons/icon48.png">
+  <link rel="stylesheet" href="src/style.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+
+  <div class="scene" id="scene">
+    <div class="sky" aria-hidden="true"></div>
+    <div class="stars" aria-hidden="true"></div>
+    <div class="orb" aria-hidden="true"></div>
+    <div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="layers back" id="layers-back" aria-hidden="true"></div>
+    <div class="clock-wrap">
+      <time id="date"></time>
+      <time id="clock"><span id="hm"></span><span id="ampm"></span></time>
+    </div>
+    <div class="layers front" id="layers-front" aria-hidden="true"></div>
+    <div class="sea" aria-hidden="true"><div class="glint"></div></div>
+    <div class="photo" aria-hidden="true"></div>
+    <video class="video" id="video" muted loop playsinline aria-hidden="true"></video>
+    <div class="shade" aria-hidden="true"></div>
+  </div>
+
+  <main>
+    <header class="top">
+      <div class="modes glass" id="modes" role="group" aria-label="Mode">
+        <span class="lens glass" aria-hidden="true"></span>
+        <button type="button" data-mode="work">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg>
+          Work
+        </button>
+        <button type="button" data-mode="chill">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg>
+          Chill
+        </button>
+      </div>
+      <div class="top-right">
+      <button class="round glass" id="edit-widgets" aria-label="Edit widgets" title="Edit widgets" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>
+      </button>
+      <button class="round glass" id="open-settings" aria-label="Settings" title="Settings">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+      </button>
+      </div>
+    </header>
+
+    <section class="widgets" id="widgets" aria-label="Widgets"></section>
+
+    <section class="center">
+      <div class="anchor" id="anchor">
+        <button class="mark" id="anchor-done" aria-label="Mark done" title="Mark done">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v13M6 12H4a8 8 0 0 0 16 0h-2"/></svg>
+        </button>
+        <input id="anchor-text" maxlength="80" spellcheck="false" autocomplete="off"
+          placeholder="Set today's one thing" aria-label="Today's one thing">
+      </div>
+      <p class="rest" id="rest" aria-hidden="true"></p>
+
+      <form class="search glass" id="search" role="search" autocomplete="off">
+        <button type="button" class="engine-btn" id="engine-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="engine-menu"></button>
+        <ul id="engine-menu" class="glass" role="listbox" aria-label="Search with" hidden></ul>
+        <input id="q" type="text" placeholder="Search" aria-label="Search"
+          aria-autocomplete="list" aria-controls="suggest" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+        <ul id="suggest" class="glass" role="listbox" hidden></ul>
+      </form>
+
+      <section class="shelf" id="shelf" aria-label="Keep watching" hidden>
+        <h2>Keep watching</h2>
+        <ul class="shelf-row" id="shelf-row"></ul>
+      </section>
+    </section>
+
+    <div class="edit-bar glass" id="edit-bar" hidden>
+      <span class="edit-label">Add</span>
+      <button type="button" data-add="todo">To-do</button>
+      <button type="button" data-add="notes">Notes</button>
+      <button type="button" data-add="clocks">World clock</button>
+      <button type="button" data-add="weather">Weather</button>
+      <button type="button" data-add="linear">Linear</button>
+      <button type="button" data-add="focus">Focus timer</button>
+      <button type="button" data-add="bookmarks">Bookmarks</button>
+      <button type="button" class="done" id="edit-done">Done</button>
+    </div>
+
+    <nav class="dock glass" id="dock-bar" aria-label="Your links">
+      <div class="dock-apps" id="dock"></div>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button class="dock-item tool" id="dock-add" type="button" aria-label="Add link">
+        <span class="tile"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span class="tip">Add link</span>
+      </button>
+    </nav>
+  </main>
+
+  <div class="toast glass" id="toast" role="status" hidden></div>
+
+  <dialog id="settings" class="glass" aria-label="Settings">
+    <form method="dialog" class="sheet">
+      <header>
+        <h2 tabindex="-1" autofocus>Settings</h2>
+        <button class="round" value="close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+
+      <fieldset>
+        <legend>Background</legend>
+        <div class="scenes" id="scenes">
+          <button type="button" data-scene="ridges"><span class="swatch ridges"></span>Ridges</button>
+          <button type="button" data-scene="dunes"><span class="swatch dunes"></span>Dunes</button>
+          <button type="button" data-scene="coast"><span class="swatch coast"></span>Coast</button>
+          <button type="button" data-scene="video"><span class="swatch video-sw" id="video-swatch"></span>Your video</button>
+          <button type="button" data-scene="photo"><span class="swatch photo-sw" id="photo-swatch"></span>Your photo</button>
+          <button type="button" data-scene="plain"><span class="swatch plain"></span>Plain</button>
+        </div>
+        <p class="hint" id="photo-note">Ridges, Dunes and Coast change with the time of day. Your photos and videos stay on this computer.</p>
+        <div class="row-actions">
+          <button type="button" class="btn" id="video-pick">Choose video</button>
+          <input type="file" id="video-file" accept="video/mp4,video/webm,video/quicktime" hidden>
+          <button type="button" class="btn" id="photo-pick">Choose photo</button>
+          <input type="file" id="photo-file" accept="image/*" hidden>
+          <label class="btn">Pick colour<input type="color" id="plain-color"></label>
+        </div>
+        <label class="row"><span>Keep watching<small>YouTube videos you started, above the dock</small></span>
+          <select id="set-watch" class="select"><option value="both">Always</option><option value="chill">In Chill</option><option value="off">Off</option></select></label>
+        <label class="row"><span>Animate scenes<small>Drifting clouds and mist, shooting stars at night</small></span><input type="checkbox" id="set-animate"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Widgets</legend>
+        <p class="hint">Add, move, resize or remove widgets, and choose which mode each one shows in.</p>
+        <div class="row-actions"><button type="button" class="btn" id="settings-edit-widgets">Edit widgets</button></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Modes</legend>
+        <label class="row"><span>Switch automatically<small>Work during work hours, Chill the rest of the time</small></span><input type="checkbox" id="set-auto"></label>
+        <div class="hours" id="hours">
+          <label>Work starts<input type="time" id="work-start"></label>
+          <label>Work ends<input type="time" id="work-end"></label>
+          <div class="days" id="work-days" role="group" aria-label="Work days"></div>
+        </div>
+      </fieldset>
+
+      <fieldset id="links-set">
+        <legend>Dock</legend>
+        <div class="modes small" id="link-modes" role="group" aria-label="Links for">
+          <button type="button" data-mode="work">Work</button>
+          <button type="button" data-mode="chill">Chill</button>
+        </div>
+        <ul class="link-list" id="link-list"></ul>
+        <div class="top-sites" id="top-sites" hidden>
+          <p class="hint">From your most visited</p>
+          <div class="chips" id="top-sites-list"></div>
+        </div>
+        <div class="add-link" id="add-link">
+          <input id="link-name" placeholder="Name" aria-label="Link name" maxlength="24">
+          <input id="link-url" placeholder="example.com" aria-label="Link address">
+          <button type="button" class="btn" id="link-add">Add</button>
+        </div>
+        <p class="error" id="link-error" role="alert"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Clock</legend>
+        <label class="row"><span>12-hour time</span><input type="checkbox" id="set-12"></label>
+        <label class="row"><span>Show seconds</span><input type="checkbox" id="set-seconds"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Search shortcuts</legend>
+        <p class="hint">Type a shortcut before or after your search, like <code>!yt lofi</code> or <code>lofi !yt</code>. A shortcut on its own opens the site.</p>
+        <ul class="link-list engine-list" id="engine-list"></ul>
+        <div class="add-engine" id="add-engine">
+          <input id="engine-key" placeholder="npm" aria-label="Shortcut" maxlength="8">
+          <input id="engine-name" placeholder="Name" aria-label="Shortcut name" maxlength="24">
+          <input id="engine-url" placeholder="https://www.npmjs.com/search?q=%s" aria-label="Search address, with %s where the search goes">
+          <button type="button" class="btn" id="engine-add">Add</button>
+        </div>
+        <p class="error" id="engine-error" role="alert"></p>
+      </fieldset>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "AnchorTab",
+  "version": "0.1.0",
+  "description": "A calm new tab built around one thing you want to get done today.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "search",
+    "favicon",
+    "storage",
+    "topSites",
+    "unlimitedStorage"
+  ],
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "src/content/youtube-watch.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "https://api.linear.app/*"
+  ]
+}

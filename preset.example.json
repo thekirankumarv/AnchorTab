@@ -1,0 +1,113 @@
+{
+  "id": "example-1",
+  "settings": {
+    "scene": "ridges",
+    "animate": true,
+    "hour12": true,
+    "mode": "auto",
+    "override": null,
+    "workStart": "09:00",
+    "workEnd": "22:00",
+    "workDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "widgets": [
+      {
+        "id": "todo",
+        "type": "todo",
+        "x": 0.02,
+        "y": 0.0,
+        "size": "m",
+        "show": "work",
+        "data": {
+          "items": []
+        }
+      },
+      {
+        "id": "linear",
+        "type": "linear",
+        "x": 0.02,
+        "y": 1.0,
+        "size": "m",
+        "show": "work",
+        "data": {
+          "issues": []
+        }
+      },
+      {
+        "id": "notes",
+        "type": "notes",
+        "x": 0.02,
+        "y": 0.0,
+        "size": "m",
+        "show": "chill",
+        "data": {
+          "text": ""
+        }
+      },
+      {
+        "id": "clocks",
+        "type": "clocks",
+        "x": 0.98,
+        "y": 0.38,
+        "size": "m",
+        "show": "work",
+        "data": {
+          "zones": [
+            "Europe/London",
+            "Asia/Tokyo"
+          ]
+        }
+      },
+      {
+        "id": "weather",
+        "type": "weather",
+        "x": 0.98,
+        "y": 1.0,
+        "size": "s",
+        "show": "both",
+        "data": {
+          "unit": "c"
+        }
+      }
+    ],
+    "searchWith": "",
+    "engines": [
+      {
+        "key": "g",
+        "name": "Google",
+        "url": "https://www.google.com/search?q=%s"
+      },
+      {
+        "key": "yt",
+        "name": "YouTube",
+        "url": "https://www.youtube.com/results?search_query=%s"
+      },
+      {
+        "key": "gh",
+        "name": "GitHub",
+        "url": "https://github.com/search?q=%s"
+      },
+      {
+        "key": "c",
+        "name": "Claude",
+        "url": "https://claude.ai/new?q=%s"
+      },
+      {
+        "key": "gpt",
+        "name": "ChatGPT",
+        "url": "https://chatgpt.com/?q=%s"
+      },
+      {
+        "key": "gm",
+        "name": "Gemini",
+        "url": "https://gemini.google.com/app?q=%s",
+        "copy": true
+      }
+    ]
+  }
+}

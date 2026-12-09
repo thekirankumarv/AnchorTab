@@ -1,0 +1,11 @@
+{
+  "name": "anchortab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A calm new tab for Chrome, built around one thing you want to get done today.",
+  "scripts": {
+    "test": "node --test",
+    "preview": "python3 -m http.server 3260"
+  }
+}
