@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-11)
 
 - Text and widgets stay readable on bright photo and video wallpapers
 - Widgets, search and dock shrink together in smaller windows instead of overlapping

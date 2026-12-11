@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AnchorTab",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A calm new tab built around one thing you want to get done today.",
   "chrome_url_overrides": {
     "newtab": "newtab.html"
