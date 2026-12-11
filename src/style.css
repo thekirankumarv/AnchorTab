@@ -214,7 +214,7 @@ dialog.glass { background: rgb(14 16 24 / 0.62); }
 :is([data-scene=photo], [data-scene=video]) #hm { background: none; color: #fff; filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.35)) drop-shadow(0 8px 40px rgb(0 0 0 / 0.45)); }
 :is([data-scene=photo], [data-scene=video]) #date { color: var(--ink); text-shadow: 0 1px 3px rgb(0 0 0 / 0.6), 0 1px 14px rgb(0 0 0 / 0.5); }
 :is([data-scene=photo], [data-scene=video]) :is(#anchor-text, .rest, .shelf h2) { text-shadow: 0 1px 3px rgb(0 0 0 / 0.6), 0 2px 18px rgb(0 0 0 / 0.5); }
-:is([data-scene=photo], [data-scene=video]) .glass:not(dialog) { background: rgb(14 16 24 / 0.38); text-shadow: 0 1px 3px rgb(0 0 0 / 0.5); }
+:is([data-scene=photo], [data-scene=video]) .glass:not(dialog, .lens) { background: rgb(14 16 24 / 0.38); text-shadow: 0 1px 3px rgb(0 0 0 / 0.5); }
 :is([data-scene=photo], [data-scene=video]) .widget.glass { background: rgb(14 16 24 / 0.5); }
 [data-scene=plain] .scene { background: var(--plain); }
 [data-scene=plain] :is(.sky, .stars, .orb, .layers, .sea, .photo, .video, .clouds) { display: none; }
