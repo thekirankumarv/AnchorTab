@@ -88,7 +88,9 @@ function paintLandscape(s) {
   const n = spec.layers.length;
   spec.layers.forEach((_, i) => {
     const t = i / (n - 1);
-    const hazy = mix(s.glow, spec.tint, 0.25 + 0.45 * t);
+    // Far ridges catch the horizon glow; near ones fall back to the sky's own colour,
+    // so sunset reads as violet silhouettes against orange rather than brown.
+    const hazy = mix(mix(s.glow, s.top, 0.2 + 0.5 * t), spec.tint, 0.2 + 0.35 * t);
     const c = mix(hazy, '#04060b', 0.04 + t * (0.42 + 0.32 * s.stars));
     root.style.setProperty(`--l${i}`, c);
     root.style.setProperty(`--l${i}b`, mix(c, s.glow, 0.28 - 0.22 * t));

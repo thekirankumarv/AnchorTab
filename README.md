@@ -6,6 +6,14 @@ A calm new tab for Chrome, built around one thing you want to get done today.
 
 A big clock sits inside a landscape that follows the real time of day: mountain ridges, desert dunes or an open coast, from dawn light to stars at night. The scenery shifts gently as you move the mouse.
 
+![AnchorTab in Work mode with widgets over a lake photo](docs/screenshots/work-mode.jpg)
+
+![The Ridges scene going from midday through sunset to night](docs/screenshots/day-to-night.gif)
+
+| Chill mode | Settings |
+| --- | --- |
+| ![Chill mode with notes, a reading list and the chill dock](docs/screenshots/chill-mode.jpg) | ![Settings panel with backgrounds and widget options](docs/screenshots/settings.jpg) |
+
 ## What's in it
 
 - **Work and Chill.** Each mode has its own dock. Switch modes yourself, or let AnchorTab switch with your work hours and days.
@@ -71,4 +79,4 @@ test/                tests
 
 ## License
 
-MIT. Instrument Serif is used under the SIL Open Font License.
+MIT. Instrument Serif is used under the SIL Open Font License. The Peyto Lake photo in the screenshots is from [Unsplash](https://unsplash.com/photos/peyto-lake-surrounded-by-mountains-ILXGzHTuHvk) under the Unsplash License.

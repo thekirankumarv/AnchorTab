@@ -159,7 +159,7 @@ dialog.glass { background: rgb(14 16 24 / 0.62); }
 #clock {
   display: flex;
   align-items: flex-start;
-  font-size: clamp(96px, 16.5vw, 270px);
+  font-size: clamp(96px, min(16.5vw, 30vh), 270px);
   font-weight: 700;
   line-height: 0.92;
   letter-spacing: -0.045em;
@@ -208,8 +208,14 @@ dialog.glass { background: rgb(14 16 24 / 0.62); }
 [data-scene=coast] .sky { background: linear-gradient(to bottom, var(--sky-top) 0%, var(--sky-glow) 64%); }
 [data-scene=photo] .photo, [data-scene=video] .video { display: block; }
 :is([data-scene=photo], [data-scene=video]) :is(.stars, .orb, .layers, .sea, .clouds) { display: none; }
-[data-scene=video] .shade { background: linear-gradient(to top, rgb(0 0 0 / 0.45), transparent 40%), linear-gradient(to bottom, rgb(0 0 0 / 0.25), transparent 30%); }
-[data-scene=photo] .shade { background: linear-gradient(to top, rgb(0 0 0 / 0.45), transparent 40%), linear-gradient(to bottom, rgb(0 0 0 / 0.25), transparent 30%); }
+/* Custom wallpapers can be bright anywhere, so dim them and give white text a solid backing. */
+:is([data-scene=photo], [data-scene=video]) :is(.photo, .video) { filter: brightness(0.78) saturate(1.05); }
+:is([data-scene=photo], [data-scene=video]) .shade { background: linear-gradient(to top, rgb(0 0 0 / 0.5), transparent 40%), linear-gradient(to bottom, rgb(0 0 0 / 0.35), transparent 55%); }
+:is([data-scene=photo], [data-scene=video]) #hm { background: none; color: #fff; filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.35)) drop-shadow(0 8px 40px rgb(0 0 0 / 0.45)); }
+:is([data-scene=photo], [data-scene=video]) #date { color: var(--ink); text-shadow: 0 1px 3px rgb(0 0 0 / 0.6), 0 1px 14px rgb(0 0 0 / 0.5); }
+:is([data-scene=photo], [data-scene=video]) :is(#anchor-text, .rest, .shelf h2) { text-shadow: 0 1px 3px rgb(0 0 0 / 0.6), 0 2px 18px rgb(0 0 0 / 0.5); }
+:is([data-scene=photo], [data-scene=video]) .glass:not(dialog) { background: rgb(14 16 24 / 0.38); text-shadow: 0 1px 3px rgb(0 0 0 / 0.5); }
+:is([data-scene=photo], [data-scene=video]) .widget.glass { background: rgb(14 16 24 / 0.5); }
 [data-scene=plain] .scene { background: var(--plain); }
 [data-scene=plain] :is(.sky, .stars, .orb, .layers, .sea, .photo, .video, .clouds) { display: none; }
 
@@ -275,6 +281,7 @@ body.ready main { opacity: 1; transition: opacity 300ms ease; }
 .round.small:not(:disabled):hover { background: var(--panel-2); color: var(--ink); }
 
 .center {
+  zoom: var(--fit, 1);
   align-self: end;
   display: grid;
   justify-items: center;
@@ -438,6 +445,7 @@ body.ready main { opacity: 1; transition: opacity 300ms ease; }
 
 /* Dock */
 .dock {
+  zoom: var(--fit, 1);
   justify-self: center;
   display: flex;
   align-items: flex-end;
@@ -502,6 +510,9 @@ body.ready main { opacity: 1; transition: opacity 300ms ease; }
   padding: 14px 16px;
   border-radius: 26px;
   overflow: hidden;
+  /* Shrinking toward its own anchor keeps each widget where (100% - w) * x puts it. */
+  scale: var(--fit, 1);
+  transform-origin: calc(var(--x) * 100%) calc(var(--y) * 100%);
 }
 .widget[data-type=clocks] { height: auto; max-height: 440px; }
 .widget[data-type=clocks] .w-body { height: auto; }

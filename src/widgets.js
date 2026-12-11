@@ -28,6 +28,33 @@ export function createWidgets({ layer, getSettings, getMode, save, favicon }) {
   const list = () => getSettings().widgets;
   const find = (id) => list().find((w) => w.id === id);
 
+  // Widgets have fixed pixel sizes but fractional positions, so a smaller window
+  // packs them on top of each other. Shrink them all by how much smaller this
+  // window is than the area the layout was made for: the largest one seen on
+  // this device, or the one the user last arranged at full size.
+  const AREA_KEY = 'anchortab.layoutArea';
+  let scale = 1;
+  let ref = null;
+  try { ref = JSON.parse(localStorage.getItem(AREA_KEY)); } catch {}
+  function fit() {
+    const { width, height } = layer.getBoundingClientRect();
+    if (!width || !height) return;
+    if (!ref?.fixed && (!ref || width > ref.w || height > ref.h)) {
+      ref = { w: Math.max(ref?.w ?? 0, width), h: Math.max(ref?.h ?? 0, height) };
+      try { localStorage.setItem(AREA_KEY, JSON.stringify(ref)); } catch {}
+    }
+    scale = Math.min(1, width / ref.w, height / ref.h);
+    document.documentElement.style.setProperty('--fit', scale);
+  }
+  function arranged() {
+    if (scale < 1) return;
+    const { width, height } = layer.getBoundingClientRect();
+    ref = { w: width, h: height, fixed: true };
+    try { localStorage.setItem(AREA_KEY, JSON.stringify(ref)); } catch {}
+  }
+  fit();
+  addEventListener('resize', fit);
+
   function place(node, w) {
     const [width, height] = widgetDims(w);
     node.style.setProperty('--w', width + 'px');
@@ -645,7 +672,7 @@ export function createWidgets({ layer, getSettings, getMode, save, favicon }) {
     node.setPointerCapture(e.pointerId);
     node.classList.add('is-resizing');
     const move = (ev) => {
-      Object.assign(w, resizeWidget(w, startW + ev.clientX - e.clientX, startH + ev.clientY - e.clientY, area.width, area.height));
+      Object.assign(w, resizeWidget(w, startW + (ev.clientX - e.clientX) / scale, startH + (ev.clientY - e.clientY) / scale, area.width / scale, area.height / scale));
       node.className = node.className.replace(/size-\w/, 'size-' + w.size);
       place(node, w);
     };
@@ -653,6 +680,7 @@ export function createWidgets({ layer, getSettings, getMode, save, favicon }) {
       node.classList.remove('is-resizing');
       node.dispatchEvent(new Event('glass:refresh', { bubbles: true }));
       node.removeEventListener('pointermove', move);
+      arranged();
       save();
       if (w.size !== before) rerender(w.id);
     };
@@ -676,8 +704,8 @@ export function createWidgets({ layer, getSettings, getMode, save, favicon }) {
     node.setPointerCapture(e.pointerId);
     node.classList.add('is-dragging');
     const move = (ev) => {
-      const spanX = area.width - width;
-      const spanY = area.height - height;
+      const spanX = area.width - width * scale;
+      const spanY = area.height - height * scale;
       w.x = Math.min(1, Math.max(0, (ev.clientX - dx - area.left) / spanX));
       w.y = Math.min(1, Math.max(0, (ev.clientY - dy - area.top) / spanY));
       place(node, w);
@@ -685,6 +713,7 @@ export function createWidgets({ layer, getSettings, getMode, save, favicon }) {
     const up = () => {
       node.classList.remove('is-dragging');
       node.removeEventListener('pointermove', move);
+      arranged();
       save();
     };
     node.addEventListener('pointermove', move);

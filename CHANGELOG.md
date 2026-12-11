@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Text and widgets stay readable on bright photo and video wallpapers
+- Widgets, search and dock shrink together in smaller windows instead of overlapping
+- Clock size also follows window height
+- Warmer sunset and sunrise colours on the landscapes
+- New midnight logo, and the tab icon uses it
+- README screenshots and a day-to-night demo
+
 ## 0.1.0 (2026-12-10)
 
 First release.
