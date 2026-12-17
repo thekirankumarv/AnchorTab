@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 (2026-12-17)
+
+- To-do is a receipt printer: tasks print out line by line, and you pull the paper down to tear finished ones off onto a spike
+- Notes is a sticky pad: peel the corner to tear a note onto the pile, click the pile to stick it back, pick a paper colour, or rub a page out with the eraser
+- World clock is a split-flap board that flips to the time
+- Linear issues are paper tickets with a status stamp, and the stub tears off when an issue is done
+- Focus timer can be an hourglass that flips and drains, or a candle that burns down and blows out when paused
+- Bookmarks can be a cork pinboard or a bookshelf
+- Each of these actions has its own sound
+
 ## 0.2.0 (2026-12-11)
 
 - Text and widgets stay readable on bright photo and video wallpapers
