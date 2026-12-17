@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { focusTotal, focusLeft, focusAdvance, focusClock, bookmarkFrom, sortStates, isClosed, isWorkspaceSlug, parseIssue, watchLeft, keepWatching, DEFAULT_ENGINES, engineError, widgetDims, sizeClass, resizeWidget, hourLabel, nextHours, clockEntries, applyPreset, placeOptions, weatherInfo, zoneLabel, zoneOffset, offsetLabel, widgetVisible, siteName, ridgePath, mix, parseSettings, DEFAULTS, scheduledMode, activeMode, chooseMode, normalizeUrl, resolveQuery, matchLinks, anchorFor, dayKey, skyAt } from '../src/core.js';
+import { focusTotal, focusLeft, focusAdvance, focusClock, bookmarkFrom, sortStates, isClosed, isWorkspaceSlug, parseIssue, watchLeft, keepWatching, DEFAULT_ENGINES, engineError, widgetDims, sizeClass, resizeWidget, hourLabel, nextHours, clockEntries, applyPreset, placeOptions, weatherInfo, zoneLabel, zoneOffset, offsetLabel, widgetVisible, siteName, ridgePath, mix, parseSettings, DEFAULTS, scheduledMode, activeMode, chooseMode, normalizeUrl, resolveQuery, matchLinks, anchorFor, dayKey, skyAt, peelFold, peelEnd, flapTime } from '../src/core.js';
 
 test('parseSettings falls back to defaults on bad input', () => {
   assert.deepEqual(parseSettings(null), DEFAULTS);
@@ -404,4 +404,25 @@ test('bookmarks accept web links only and name themselves when no title is given
   assert.deepEqual(bookmarkFrom('https://x.dev', ' Docs '), { name: 'Docs', url: 'https://x.dev' });
   assert.equal(bookmarkFrom('javascript://%0aalert(1)'), null);
   assert.equal(bookmarkFrom('not a link'), null);
+});
+
+test('peelFold folds the bottom-left corner onto the pointer and peelEnd clears the sheet', () => {
+  assert.equal(peelFold(100, 100, 0, 0), null);
+  const f = peelFold(100, 100, 20, -20);
+  const [a, b, c, d, e, g] = f.matrix;
+  assert.deepEqual([a * 0 + c * 100 + e, b * 0 + d * 100 + g].map((v) => Math.round(v)), [20, 80]);
+  assert.equal(f.keep.length, 5);
+  assert.equal(f.flap.length, 3);
+  for (const dir of [[20, -20], [30, 0], [0, -10], [5, -40]]) {
+    const end = peelEnd(120, 90, ...dir);
+    assert.equal(peelFold(120, 90, ...end).keep.length, 0);
+  }
+});
+
+test('flapTime splits a zone time into flap digits', () => {
+  const at = new Date('2026-12-17T18:05:00Z');
+  assert.deepEqual(flapTime('UTC', at, false), { digits: ['1', '8', '0', '5'], ap: null });
+  assert.deepEqual(flapTime('UTC', at, true), { digits: [' ', '6', '0', '5'], ap: 'PM' });
+  assert.deepEqual(flapTime('Asia/Kolkata', at, true), { digits: ['1', '1', '3', '5'], ap: 'PM' });
+  assert.deepEqual(flapTime('UTC', new Date('2026-12-17T00:07:00Z'), true), { digits: ['1', '2', '0', '7'], ap: 'AM' });
 });

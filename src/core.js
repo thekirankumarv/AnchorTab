@@ -468,3 +468,43 @@ export function bookmarkFrom(link, name) {
   if (!url || !/^https?:/i.test(url)) return null;
   return { name: name?.trim() || siteName('', url), url };
 }
+
+export function peelFold(w, h, dx, dy) {
+  const len = Math.hypot(dx, dy);
+  if (len < 0.5) return null;
+  const nx = -dx / len, ny = -dy / len;
+  const mx = dx / 2, my = h + dy / 2;
+  const side = ([x, y]) => (x - mx) * nx + (y - my) * ny;
+  const rect = [[0, 0], [w, 0], [w, h], [0, h]];
+  const clip = (sign) => rect.flatMap((a, i) => {
+    const b = rect[(i + 1) % 4];
+    const sa = side(a) * sign, sb = side(b) * sign;
+    const out = sa <= 0 ? [a] : [];
+    if (sa * sb < 0) out.push([a[0] + (b[0] - a[0]) * (sa / (sa - sb)), a[1] + (b[1] - a[1]) * (sa / (sa - sb))]);
+    return out;
+  });
+  const k = 2 * (mx * nx + my * ny);
+  const line = Math.abs(w * nx) + Math.abs(h * ny);
+  return {
+    keep: clip(1),
+    flap: clip(-1),
+    matrix: [1 - 2 * nx * nx, -2 * nx * ny, -2 * nx * ny, 1 - 2 * ny * ny, k * nx, k * ny],
+    angle: Math.atan2(nx, -ny) * 180 / Math.PI,
+    at: (mx - w / 2) * nx + (my - h / 2) * ny + line / 2,
+  };
+}
+
+export function peelEnd(w, h, dx, dy) {
+  const len = Math.hypot(dx, dy);
+  const [ux, uy] = len ? [dx / len, dy / len] : [Math.SQRT1_2, -Math.SQRT1_2];
+  const reach = Math.max(...[[0, 0], [w, 0], [w, h], [0, h]].map(([x, y]) => x * ux + (y - h) * uy));
+  return [ux * (2 * reach + 6), uy * (2 * reach + 6)];
+}
+
+export function flapTime(zone, date, hour12) {
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: zone, hour: 'numeric', minute: '2-digit', hourCycle: 'h23' }).formatToParts(date);
+  const h = Number(parts.find((p) => p.type === 'hour').value) % 24;
+  const m = parts.find((p) => p.type === 'minute').value;
+  const hh = hour12 ? String(h % 12 || 12).padStart(2, ' ') : String(h).padStart(2, '0');
+  return { digits: [hh[0], hh[1], m[0], m[1]], ap: hour12 ? (h < 12 ? 'AM' : 'PM') : null };
+}

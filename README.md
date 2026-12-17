@@ -23,9 +23,9 @@ A big clock sits inside a landscape that follows the real time of day: mountain 
 - **Search with.** Pick Google, YouTube, GitHub, Claude, ChatGPT or Gemini from the button in the search bar and press Enter to ask it directly. Gemini doesn't take a question in its link, so AnchorTab copies it for you to paste.
 - **Keep watching.** YouTube videos you started show up as a row above the dock with the time left. Click one to resume at the same second. Progress is saved only on this computer.
 - **Linear board.** Add issues by ID or link and click to open them. Connect a Linear personal API key (it stays on this computer and is only sent to Linear) to see each issue's real title and status and change the status from the widget.
-- **Widgets.** To-do, notes, world clock, weather, Linear, focus timer and bookmarks. Click the grid button to add, move, size or remove them, and choose whether each one shows in Work, Chill or both. Drag the corner of to-do and notes to resize them.
-- **Focus timer.** 15, 25 or 50 minute rounds with a short break after each. It keeps counting across tabs and chimes when a round ends.
-- **Bookmarks.** Name a list, then add links with your own titles.
+- **Widgets.** To-do (a receipt printer: tasks print, and you tear done ones off onto a spike), notes (a sticky pad you peel, recolour and erase), world clock (a split-flap board), weather, Linear (paper tickets with status stamps), focus timer and bookmarks. Click the grid button to add, move, size or remove them, and choose whether each one shows in Work, Chill or both. Drag the corner of to-do and notes to resize them.
+- **Focus timer.** 15, 25 or 50 minute rounds with a short break after each. It keeps counting across tabs and chimes when a round ends. Show it as an hourglass or a candle.
+- **Bookmarks.** Name a list, then add links with your own titles. Show them as a cork pinboard or a bookshelf.
 - **Backgrounds.** Ridges, Dunes and Coast follow the clock, with drifting clouds and mist, and shooting stars at night. You can also use your own video (plays muted on a loop and pauses when the tab is hidden), your own photo, or a plain colour.
 - **Liquid glass.** Panels bend and blur whatever is behind them.
 - **Clock.** 12-hour time by default, with 24-hour and seconds available in settings.
